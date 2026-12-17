@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.display-off-awake"
+          path="/org/gnome/shell/extensions/display-off-awake/">
+    <key name="display-off-shortcut" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;F12']</default>
+      <summary>Display off shortcut</summary>
+      <description>Toggle display power-off while keeping the session awake.</description>
+    </key>
+  </schema>
+</schemalist>
