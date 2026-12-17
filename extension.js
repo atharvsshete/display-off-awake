@@ -26,7 +26,7 @@ function call(bus, name, path, iface, method, parameters, onReply = null) {
             try {
                 reply = connection.call_finish(result);
             } catch (error) {
-                logError(error, `Display Off: ${method}`);
+                console.error(`Display Off (${method}):`, error);
                 onReply?.(null);
                 return;
             }
@@ -78,7 +78,8 @@ export default class DisplayOffAwake extends Extension {
                     this._stop();
             });
 
-        Main.wm.addKeybinding(SHORTCUT, this.getSettings(),
+        this._settings = this.getSettings();
+        Main.wm.addKeybinding(SHORTCUT, this._settings,
             Meta.KeyBindingFlags.IGNORE_AUTOREPEAT, Shell.ActionMode.NORMAL,
             () => this._activate());
     }
@@ -162,6 +163,7 @@ export default class DisplayOffAwake extends Extension {
         this._indicator?.destroy();
         this._toggle = null;
         this._indicator = null;
+        this._settings = null;
         this._idleMonitor = null;
         this._bus = null;
     }

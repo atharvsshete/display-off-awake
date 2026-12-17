@@ -2,7 +2,7 @@
 set -eu
 
 src=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
-uuid=display-off-awake@local
+uuid=display-off-awake@atharvsshete.github.com
 dest=${XDG_DATA_HOME:-"$HOME/.local/share"}/gnome-shell/extensions/$uuid
 
 glib-compile-schemas --strict --dry-run "$src/schemas"

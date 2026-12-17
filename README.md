@@ -43,7 +43,7 @@ gnome-extensions pack --force --extra-source=LICENSE
 ### Customize the shortcut
 
 ```bash
-gsettings --schemadir "${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/display-off-awake@local/schemas" \
+gsettings --schemadir "${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/display-off-awake@atharvsshete.github.com/schemas" \
   set org.gnome.shell.extensions.display-off-awake display-off-shortcut "['<Super><Shift>F11']"
 ```
 
@@ -52,8 +52,8 @@ Pass `"[]"` to disable the shortcut.
 ## Uninstall
 
 ```bash
-gnome-extensions disable display-off-awake@local
-rm -rf "${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/display-off-awake@local"
+gnome-extensions disable display-off-awake@atharvsshete.github.com
+rm -rf "${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/display-off-awake@atharvsshete.github.com"
 ```
 
 ## License
