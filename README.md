@@ -1,18 +1,61 @@
 # Display Off, Keep Awake
 
-A local GNOME Shell extension for Wayland on GNOME 49–51. It asks GNOME Session Manager to inhibit idle and suspend, then powers off the displays through Mutter after a 700 ms grace period. Mouse or keyboard activity wakes the displays and releases the inhibitor.
+A lightweight GNOME Shell extension for **GNOME 49–51 (Wayland)** that powers off your display(s) **without locking the session** while **inhibiting idle and suspend** — ideal for letting background tasks, builds, or coding agents keep running with the screen off.
 
-## Install and use
+## Features
 
-Run `./install.sh` as your desktop user. The installer requires GLib's schema compiler and system Python with PyGObject. It installs the extension under `~/.local/share/gnome-shell/extensions/` (or `$XDG_DATA_HOME/gnome-shell/extensions/`) and adds it to GNOME's enabled extensions. Log out and back in if the running Shell has yet to discover it or is still using a previously installed version.
+- **Quick Settings button:** One-click **Display Off (Keep Awake)** toggle in GNOME's top-right Quick Settings menu.
+- **Keyboard shortcut:** Press **Super+Shift+F12** (configurable via GSettings).
+- **Stays awake & unlocked:** Inhibits idle and suspend via `org.gnome.SessionManager` and powers off displays via Mutter's `org.gnome.Mutter.DisplayConfig` (`PowerSaveMode = 3`) without triggering the lock screen.
+- **Instant wake on normal input:** Move the mouse/touchpad or press any key to wake the displays (`PowerSaveMode = 0`) and release the inhibitor.
+- **GNOME 51 compliant:** Modern ESM extension, strictly synchronous `disable()`, non-blocking D-Bus calls, and zero deprecated APIs.
 
-Choose **Display Off** in Quick Settings or press **Super+Shift+F12**. Move the mouse or press a key to wake the displays. The session stays unlocked. The Mutter setting applies to all connected displays, including external monitors. Display power-off depends on the compositor and hardware supporting it. Explicit suspension and lid-close behavior can depend on system policy.
+## Requirements
 
-To change the shortcut, run:
+- GNOME Shell **49, 50, or 51** (Wayland)
+- `glib-compile-schemas` (`glib2`)
+- System `python3` with PyGObject (`python-gobject`) for the installer
 
-```sh
+## Installation
+
+### From source
+
+```bash
+git clone https://github.com/atharvsshete/display-off-awake.git
+cd display-off-awake
+./install.sh
+```
+
+Log out and log back in on Wayland if GNOME Shell hasn't discovered the newly installed extension yet.
+
+### Building a distributable `.zip` bundle
+
+```bash
+gnome-extensions pack --force --extra-source=LICENSE
+```
+
+## Usage
+
+- Open **Quick Settings** and click **Display Off**, or press **Super+Shift+F12**.
+- After a 700 ms grace delay (so the triggering click/keypress doesn't immediately wake the panel), all connected displays power off.
+- Move the mouse or press any key to wake the displays and release the inhibitor.
+
+### Customize the shortcut
+
+```bash
 gsettings --schemadir "${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/display-off-awake@local/schemas" \
   set org.gnome.shell.extensions.display-off-awake display-off-shortcut "['<Super><Shift>F11']"
 ```
 
-Use `"[]"` to clear the shortcut. Run `gnome-extensions disable display-off-awake@local` to disable the extension.
+Pass `"[]"` to disable the shortcut.
+
+## Uninstall
+
+```bash
+gnome-extensions disable display-off-awake@local
+rm -rf "${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/display-off-awake@local"
+```
+
+## License
+
+Licensed under the [GNU General Public License v3.0 or later](LICENSE).

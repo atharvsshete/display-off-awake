@@ -2,6 +2,8 @@
   "uuid": "display-off-awake@local",
   "name": "Display Off, Keep Awake",
   "description": "Power off displays without locking while keeping the session awake.",
+  "url": "https://github.com/atharvsshete/display-off-awake",
   "shell-version": ["49", "50", "51"],
-  "settings-schema": "org.gnome.shell.extensions.display-off-awake"
+  "settings-schema": "org.gnome.shell.extensions.display-off-awake",
+  "version": 1
 }
