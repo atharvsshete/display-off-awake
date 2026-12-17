@@ -31,7 +31,8 @@ Log out and log back in on Wayland if GNOME Shell hasn't discovered the newly in
 ### Building a distributable `.zip` bundle
 
 ```bash
-gnome-extensions pack --force --extra-source=LICENSE
+gnome-extensions pack --force --extra-source=LICENSE \
+  --schema=schemas/org.gnome.shell.extensions.display-off-awake.gschema.xml
 ```
 
 ## Usage
