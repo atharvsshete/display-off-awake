@@ -6,7 +6,7 @@ A lightweight GNOME Shell extension for **GNOME 49–51 (Wayland)** that powers 
 
 - **Quick Settings button:** One-click **Display Off (Keep Awake)** toggle in GNOME's top-right Quick Settings menu.
 - **Keyboard shortcut:** Press **Super+Shift+F12** (configurable via GSettings).
-- **Stays awake & unlocked:** Inhibits idle and suspend via `org.gnome.SessionManager` and powers off displays via Mutter's `org.gnome.Mutter.DisplayConfig` (`PowerSaveMode = 3`) without triggering the lock screen.
+- **Stays awake & unlocked:** Inhibits idle and suspend via both `org.gnome.SessionManager` and a `systemd-logind` (`org.freedesktop.login1`) `block` inhibitor, and powers off displays via Mutter's `org.gnome.Mutter.DisplayConfig` (`PowerSaveMode = 3`) without triggering the lock screen.
 - **Instant wake on normal input:** Move the mouse/touchpad or press any key to wake the displays (`PowerSaveMode = 0`) and release the inhibitor.
 - **GNOME 51 compliant:** Modern ESM extension, strictly synchronous `disable()`, non-blocking D-Bus calls, and zero deprecated APIs.
 
